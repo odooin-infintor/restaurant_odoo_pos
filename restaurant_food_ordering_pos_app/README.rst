@@ -14,13 +14,12 @@ Tech
 
 Installation
 ============
-- www.odoo.com/documentation/17.0/administration/on_premise.html
+- www.odoo.com/documentation/19.0/administration/on_premise.html
 - Install our custom addon
 
 License
 =======
-GNU AFFERO GENERAL PUBLIC LICENSE, Version 3 (AGPLv3)
-(http://www.gnu.org/licenses/agpl.html)
+Other proprietary. See the LICENSE file (Infintor Solutions Software License Agreement).
 
 Bug Tracker
 ===========

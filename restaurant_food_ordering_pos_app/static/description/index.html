@@ -5,15 +5,17 @@
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Restaurant Food Ordering POS App</title>
-   <!-- Local preview only. apps.odoo.com strips <head>; it already ships Font Awesome 4.
-        The page below uses inline styles only (no Bootstrap classes, no <style>, no scripts),
-        so the store's own CSS cannot change its layout. Responsiveness comes from wrapping
-        flex rows (flex-basis + flex-wrap), which needs no media queries. -->
+   <!-- Local preview only: apps.odoo.com strips <head> and already ships Bootstrap 5 and
+        Font Awesome 4. Its sanitizer REMOVES these inline CSS properties: flex, flex-wrap,
+        flex-direction, gap, align-items, box-sizing, list-style, word-break and the
+        "background" shorthand. So layout uses Bootstrap classes (row / col-* / g-* / d-flex /
+        align-items-*), and inline styles are only used for colours, spacing and typography. -->
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 
-<body style="margin:0;background:#f6f7fb;">
-<div style="font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1f1b3a;font-size:16px;line-height:1.6;text-align:left;max-width:1140px;margin:0 auto;padding:16px;box-sizing:border-box;background-color:#f6f7fb;border-radius:24px;">
+<body style="margin:0;background-color:#f6f7fb;">
+<div style="font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1f1b3a;font-size:16px;line-height:1.6;text-align:left;max-width:1140px;margin:0 auto;padding:16px;background-color:#f6f7fb;border-radius:24px;">
 
    <!-- ============================== BANNER ============================== -->
    <div style="margin:0 0 20px;">
@@ -22,12 +24,12 @@
    </div>
 
    <!-- ============================== HERO ============================== -->
-   <div style="background-color:#3a2f8a;background-image:linear-gradient(135deg,#2f266c 0%,#4b3aa8 55%,#e8304f 130%);border-radius:20px;padding:36px 28px;margin:0 0 20px;color:#ffffff;box-sizing:border-box;">
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;">
-         <span style="display:inline-block;background-color:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;line-height:1.5;color:#ffffff;">Odoo 19</span>
-         <span style="display:inline-block;background-color:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;line-height:1.5;color:#ffffff;">Community</span>
-         <span style="display:inline-block;background-color:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;line-height:1.5;color:#ffffff;">Enterprise</span>
-         <span style="display:inline-block;background-color:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;line-height:1.5;color:#ffffff;">Odoo.sh</span>
+   <div style="background-color:#3a2f8a;background-image:linear-gradient(135deg,#2f266c 0%,#4b3aa8 55%,#e8304f 130%);border-radius:20px;padding:36px 28px;margin:0 0 20px;color:#ffffff;">
+      <div style="margin:0 0 12px;">
+         <span style="display:inline-block;background-color:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;line-height:1.5;color:#ffffff;margin:0 6px 6px 0;">Odoo 19</span>
+         <span style="display:inline-block;background-color:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;line-height:1.5;color:#ffffff;margin:0 6px 6px 0;">Community</span>
+         <span style="display:inline-block;background-color:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;line-height:1.5;color:#ffffff;margin:0 6px 6px 0;">Enterprise</span>
+         <span style="display:inline-block;background-color:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;line-height:1.5;color:#ffffff;margin:0 6px 6px 0;">Odoo.sh</span>
       </div>
       <h1 style="font-family:inherit;font-size:36px;font-weight:800;line-height:1.2;letter-spacing:0;text-transform:none;margin:0 0 14px;padding:0;border:0;color:#ffffff;">
          Restaurant Food Ordering App, <span style="color:#ffc56e;">connected to your POS</span>
@@ -37,34 +39,34 @@
          Point of Sale order: it shows up on the restaurant POS and kitchen screens and in your POS
          reports. No double entry.
       </p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;">
-         <a href="#screenshots" style="display:inline-block;background-color:#ffc56e;color:#2f266c;font-size:15px;font-weight:700;line-height:1.4;padding:12px 26px;border-radius:12px;text-decoration:none;border:1px solid #ffc56e;">
+      <div>
+         <a href="#screenshots" style="display:inline-block;background-color:#ffc56e;color:#2f266c;font-size:15px;font-weight:700;line-height:1.4;padding:12px 26px;border-radius:12px;text-decoration:none;border:1px solid #ffc56e;margin:0 10px 10px 0;">
             <i class="fa fa-mobile"></i>&nbsp; See the app
          </a>
-         <a href="mailto:odoo@infintor.com" style="display:inline-block;background-color:transparent;color:#ffffff;font-size:15px;font-weight:600;line-height:1.4;padding:12px 24px;border-radius:12px;text-decoration:none;border:1px solid rgba(255,255,255,.55);">
+         <a href="mailto:odoo@infintor.com" style="display:inline-block;background-color:transparent;color:#ffffff;font-size:15px;font-weight:600;line-height:1.4;padding:12px 24px;border-radius:12px;text-decoration:none;border:1px solid rgba(255,255,255,.55);margin:0 10px 10px 0;">
             <i class="fa fa-envelope-o"></i>&nbsp; Request a demo
          </a>
       </div>
    </div>
 
    <!-- ============================== STATS ============================== -->
-   <div style="display:flex;flex-wrap:wrap;gap:14px;margin:0 0 8px;text-align:center;">
-      <div style="flex:1 1 140px;min-width:0;background-color:#ffffff;border-radius:16px;padding:20px 12px;box-shadow:0 4px 18px rgba(47,38,108,.07);box-sizing:border-box;">
+   <div class="row g-3" style="margin-bottom:8px;text-align:center;">
+      <div class="col-6 col-lg-3"><div class="h-100" style="background-color:#ffffff;border-radius:16px;padding:20px 12px;box-shadow:0 4px 18px rgba(47,38,108,.07);">
          <div style="font-size:26px;font-weight:800;line-height:1.3;color:#2f266c;">POS</div>
          <div style="font-size:14px;line-height:1.4;color:#6b6889;">orders stored natively</div>
-      </div>
-      <div style="flex:1 1 140px;min-width:0;background-color:#ffffff;border-radius:16px;padding:20px 12px;box-shadow:0 4px 18px rgba(47,38,108,.07);box-sizing:border-box;">
+      </div></div>
+      <div class="col-6 col-lg-3"><div class="h-100" style="background-color:#ffffff;border-radius:16px;padding:20px 12px;box-shadow:0 4px 18px rgba(47,38,108,.07);">
          <div style="font-size:26px;font-weight:800;line-height:1.3;color:#2f266c;">REST</div>
          <div style="font-size:14px;line-height:1.4;color:#6b6889;">JSON API for the app</div>
-      </div>
-      <div style="flex:1 1 140px;min-width:0;background-color:#ffffff;border-radius:16px;padding:20px 12px;box-shadow:0 4px 18px rgba(47,38,108,.07);box-sizing:border-box;">
+      </div></div>
+      <div class="col-6 col-lg-3"><div class="h-100" style="background-color:#ffffff;border-radius:16px;padding:20px 12px;box-shadow:0 4px 18px rgba(47,38,108,.07);">
          <div style="font-size:26px;font-weight:800;line-height:1.3;color:#2f266c;">Android</div>
          <div style="font-size:14px;line-height:1.4;color:#6b6889;">mobile storefront</div>
-      </div>
-      <div style="flex:1 1 140px;min-width:0;background-color:#ffffff;border-radius:16px;padding:20px 12px;box-shadow:0 4px 18px rgba(47,38,108,.07);box-sizing:border-box;">
+      </div></div>
+      <div class="col-6 col-lg-3"><div class="h-100" style="background-color:#ffffff;border-radius:16px;padding:20px 12px;box-shadow:0 4px 18px rgba(47,38,108,.07);">
          <div style="font-size:26px;font-weight:800;line-height:1.3;color:#e8304f;">90 days</div>
          <div style="font-size:14px;line-height:1.4;color:#6b6889;">free support</div>
-      </div>
+      </div></div>
    </div>
 
    <!-- ============================== HOW IT WORKS ============================== -->
@@ -74,27 +76,27 @@
          <h2 style="font-family:inherit;font-size:28px;font-weight:800;line-height:1.25;letter-spacing:0;text-transform:none;color:#2f266c;margin:8px 0 10px;padding:0;border:0;text-align:center;">From the app to the kitchen in four steps</h2>
          <p style="font-size:16px;line-height:1.6;color:#6b6889;margin:0;padding:0;text-align:center;">The app talks to Odoo through the module's API. Odoo handles prices, taxes, stock and payments.</p>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:16px;">
-         <div style="flex:1 1 240px;min-width:0;background-color:#ffffff;border-radius:18px;padding:24px;border-top:4px solid #2f266c;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
+      <div class="row g-3">
+         <div class="col-12 col-md-6 col-lg-3"><div class="h-100" style="background-color:#ffffff;border-radius:18px;padding:24px;border-top:4px solid #2f266c;box-shadow:0 4px 18px rgba(47,38,108,.06);">
             <div style="width:40px;height:40px;line-height:40px;border-radius:12px;background-color:#2f266c;color:#ffffff;font-weight:800;text-align:center;margin:0 0 14px;">1</div>
             <h3 style="font-family:inherit;font-size:18px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 6px;padding:0;border:0;">Browse &amp; add to cart</h3>
             <p style="font-size:14px;line-height:1.6;color:#6b6889;margin:0;padding:0;">The customer picks dishes. The cart is a draft POS order in the dedicated <b>Mobile App</b> point of sale.</p>
-         </div>
-         <div style="flex:1 1 240px;min-width:0;background-color:#ffffff;border-radius:18px;padding:24px;border-top:4px solid #4b3aa8;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
+         </div></div>
+         <div class="col-12 col-md-6 col-lg-3"><div class="h-100" style="background-color:#ffffff;border-radius:18px;padding:24px;border-top:4px solid #4b3aa8;box-shadow:0 4px 18px rgba(47,38,108,.06);">
             <div style="width:40px;height:40px;line-height:40px;border-radius:12px;background-color:#4b3aa8;color:#ffffff;font-weight:800;text-align:center;margin:0 0 14px;">2</div>
             <h3 style="font-family:inherit;font-size:18px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 6px;padding:0;border:0;">Odoo prices it</h3>
             <p style="font-size:14px;line-height:1.6;color:#6b6889;margin:0;padding:0;">Pricelists, company taxes and fiscal positions are applied, so totals match an order keyed in at the POS.</p>
-         </div>
-         <div style="flex:1 1 240px;min-width:0;background-color:#ffffff;border-radius:18px;padding:24px;border-top:4px solid #e8304f;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
+         </div></div>
+         <div class="col-12 col-md-6 col-lg-3"><div class="h-100" style="background-color:#ffffff;border-radius:18px;padding:24px;border-top:4px solid #e8304f;box-shadow:0 4px 18px rgba(47,38,108,.06);">
             <div style="width:40px;height:40px;line-height:40px;border-radius:12px;background-color:#e8304f;color:#ffffff;font-weight:800;text-align:center;margin:0 0 14px;">3</div>
             <h3 style="font-family:inherit;font-size:18px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 6px;padding:0;border:0;">Checkout</h3>
             <p style="font-size:14px;line-height:1.6;color:#6b6889;margin:0;padding:0;">Card / online payments are recorded as POS payments and stock is moved. Cash-on-delivery orders stay open until paid.</p>
-         </div>
-         <div style="flex:1 1 240px;min-width:0;background-color:#ffffff;border-radius:18px;padding:24px;border-top:4px solid #f5a524;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
+         </div></div>
+         <div class="col-12 col-md-6 col-lg-3"><div class="h-100" style="background-color:#ffffff;border-radius:18px;padding:24px;border-top:4px solid #f5a524;box-shadow:0 4px 18px rgba(47,38,108,.06);">
             <div style="width:40px;height:40px;line-height:40px;border-radius:12px;background-color:#f5a524;color:#ffffff;font-weight:800;text-align:center;margin:0 0 14px;">4</div>
             <h3 style="font-family:inherit;font-size:18px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 6px;padding:0;border:0;">POS &amp; kitchen</h3>
             <p style="font-size:14px;line-height:1.6;color:#6b6889;margin:0;padding:0;">The order can move to your restaurant POS session and appears on open POS and kitchen screens without a reload.</p>
-         </div>
+         </div></div>
       </div>
    </div>
 
@@ -104,91 +106,91 @@
          <div style="color:#e8304f;font-weight:700;font-size:13px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;">Features</div>
          <h2 style="font-family:inherit;font-size:28px;font-weight:800;line-height:1.25;letter-spacing:0;text-transform:none;color:#2f266c;margin:8px 0 0;padding:0;border:0;text-align:center;">Everything a restaurant ordering app needs</h2>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:16px;">
-         <div style="flex:1 1 300px;min-width:0;display:flex;gap:16px;align-items:flex-start;background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
-            <div style="flex:0 0 56px;width:56px;height:56px;border-radius:14px;background-color:#efedfb;text-align:center;line-height:56px;"><img src="./images/checkout-cart.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
+      <div class="row g-3">
+         <div class="col-12 col-md-6 col-lg-4"><div class="d-flex align-items-start h-100" style="background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);">
+            <div class="flex-shrink-0" style="width:56px;height:56px;margin-right:16px;border-radius:14px;background-color:#efedfb;text-align:center;line-height:56px;"><img src="./images/checkout-cart.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
             <div style="min-width:0;">
                <h3 style="font-family:inherit;font-size:17px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 4px;padding:0;border:0;">Native POS orders</h3>
                <p style="font-size:14px;line-height:1.6;color:#6b6889;margin:0;padding:0;">App orders are real <code style="font-size:13px;color:#e8304f;background-color:#fdecef;padding:1px 5px;border-radius:4px;">pos.order</code> records, included in sessions, closing and POS reports.</p>
             </div>
-         </div>
-         <div style="flex:1 1 300px;min-width:0;display:flex;gap:16px;align-items:flex-start;background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
-            <div style="flex:0 0 56px;width:56px;height:56px;border-radius:14px;background-color:#fdecef;text-align:center;line-height:56px;"><img src="./images/notification.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
+         </div></div>
+         <div class="col-12 col-md-6 col-lg-4"><div class="d-flex align-items-start h-100" style="background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);">
+            <div class="flex-shrink-0" style="width:56px;height:56px;margin-right:16px;border-radius:14px;background-color:#fdecef;text-align:center;line-height:56px;"><img src="./images/notification.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
             <div style="min-width:0;">
                <h3 style="font-family:inherit;font-size:17px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 4px;padding:0;border:0;">Live POS &amp; kitchen alerts</h3>
                <p style="font-size:14px;line-height:1.6;color:#6b6889;margin:0;padding:0;">Checked-out orders are pushed to open POS and kitchen screens straight away.</p>
             </div>
-         </div>
-         <div style="flex:1 1 300px;min-width:0;display:flex;gap:16px;align-items:flex-start;background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
-            <div style="flex:0 0 56px;width:56px;height:56px;border-radius:14px;background-color:#fff4e2;text-align:center;line-height:56px;"><img src="./images/user.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
+         </div></div>
+         <div class="col-12 col-md-6 col-lg-4"><div class="d-flex align-items-start h-100" style="background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);">
+            <div class="flex-shrink-0" style="width:56px;height:56px;margin-right:16px;border-radius:14px;background-color:#fff4e2;text-align:center;line-height:56px;"><img src="./images/user.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
             <div style="min-width:0;">
                <h3 style="font-family:inherit;font-size:17px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 4px;padding:0;border:0;">Sign-up, login &amp; guest checkout</h3>
                <p style="font-size:14px;line-height:1.6;color:#6b6889;margin:0;padding:0;">E-mail registration with OTP verification, or order as a guest. Each guest gets a separate cart.</p>
             </div>
-         </div>
-         <div style="flex:1 1 300px;min-width:0;display:flex;gap:16px;align-items:flex-start;background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
-            <div style="flex:0 0 56px;width:56px;height:56px;border-radius:14px;background-color:#e7f6f1;text-align:center;line-height:56px;"><img src="./images/prioritize.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
+         </div></div>
+         <div class="col-12 col-md-6 col-lg-4"><div class="d-flex align-items-start h-100" style="background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);">
+            <div class="flex-shrink-0" style="width:56px;height:56px;margin-right:16px;border-radius:14px;background-color:#e7f6f1;text-align:center;line-height:56px;"><img src="./images/prioritize.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
             <div style="min-width:0;">
                <h3 style="font-family:inherit;font-size:17px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 4px;padding:0;border:0;">Menu, categories &amp; brands</h3>
                <p style="font-size:14px;line-height:1.6;color:#6b6889;margin:0;padding:0;">Uses your Odoo products. Only items marked <i>Available in POS</i> appear in the app.</p>
             </div>
-         </div>
-         <div style="flex:1 1 300px;min-width:0;display:flex;gap:16px;align-items:flex-start;background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
-            <div style="flex:0 0 56px;width:56px;height:56px;border-radius:14px;background-color:#efedfb;text-align:center;line-height:56px;"><img src="./images/spotlight.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
+         </div></div>
+         <div class="col-12 col-md-6 col-lg-4"><div class="d-flex align-items-start h-100" style="background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);">
+            <div class="flex-shrink-0" style="width:56px;height:56px;margin-right:16px;border-radius:14px;background-color:#efedfb;text-align:center;line-height:56px;"><img src="./images/spotlight.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
             <div style="min-width:0;">
                <h3 style="font-family:inherit;font-size:17px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 4px;padding:0;border:0;">Banners &amp; deals</h3>
                <p style="font-size:14px;line-height:1.6;color:#6b6889;margin:0;padding:0;">Manage home-screen banners, offers, new and most-sold sections from the Odoo backend.</p>
             </div>
-         </div>
-         <div style="flex:1 1 300px;min-width:0;display:flex;gap:16px;align-items:flex-start;background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
-            <div style="flex:0 0 56px;width:56px;height:56px;border-radius:14px;background-color:#fdecef;text-align:center;line-height:56px;"><img src="./images/loyalty-program.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
+         </div></div>
+         <div class="col-12 col-md-6 col-lg-4"><div class="d-flex align-items-start h-100" style="background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);">
+            <div class="flex-shrink-0" style="width:56px;height:56px;margin-right:16px;border-radius:14px;background-color:#fdecef;text-align:center;line-height:56px;"><img src="./images/loyalty-program.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
             <div style="min-width:0;">
                <h3 style="font-family:inherit;font-size:17px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 4px;padding:0;border:0;">Wishlist / favourites</h3>
                <p style="font-size:14px;line-height:1.6;color:#6b6889;margin:0;padding:0;">Customers save favourite dishes and add them to the cart in one tap.</p>
             </div>
-         </div>
-         <div style="flex:1 1 300px;min-width:0;display:flex;gap:16px;align-items:flex-start;background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
-            <div style="flex:0 0 56px;width:56px;height:56px;border-radius:14px;background-color:#fff4e2;text-align:center;line-height:56px;"><img src="./images/payment.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
+         </div></div>
+         <div class="col-12 col-md-6 col-lg-4"><div class="d-flex align-items-start h-100" style="background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);">
+            <div class="flex-shrink-0" style="width:56px;height:56px;margin-right:16px;border-radius:14px;background-color:#fff4e2;text-align:center;line-height:56px;"><img src="./images/payment.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
             <div style="min-width:0;">
                <h3 style="font-family:inherit;font-size:17px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 4px;padding:0;border:0;">Card, online &amp; COD</h3>
                <p style="font-size:14px;line-height:1.6;color:#6b6889;margin:0;padding:0;">Map each app payment type to a POS payment method. COD orders are settled from the POS.</p>
             </div>
-         </div>
-         <div style="flex:1 1 300px;min-width:0;display:flex;gap:16px;align-items:flex-start;background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
-            <div style="flex:0 0 56px;width:56px;height:56px;border-radius:14px;background-color:#e7f6f1;text-align:center;line-height:56px;"><img src="./images/fast-delivery.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
+         </div></div>
+         <div class="col-12 col-md-6 col-lg-4"><div class="d-flex align-items-start h-100" style="background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);">
+            <div class="flex-shrink-0" style="width:56px;height:56px;margin-right:16px;border-radius:14px;background-color:#e7f6f1;text-align:center;line-height:56px;"><img src="./images/fast-delivery.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
             <div style="min-width:0;">
                <h3 style="font-family:inherit;font-size:17px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 4px;padding:0;border:0;">Delivery &amp; addresses</h3>
                <p style="font-size:14px;line-height:1.6;color:#6b6889;margin:0;padding:0;">Saved delivery addresses, delivery zones and carrier charges added to the order.</p>
             </div>
-         </div>
-         <div style="flex:1 1 300px;min-width:0;display:flex;gap:16px;align-items:flex-start;background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
-            <div style="flex:0 0 56px;width:56px;height:56px;border-radius:14px;background-color:#efedfb;text-align:center;line-height:56px;"><img src="./images/repeat.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
+         </div></div>
+         <div class="col-12 col-md-6 col-lg-4"><div class="d-flex align-items-start h-100" style="background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);">
+            <div class="flex-shrink-0" style="width:56px;height:56px;margin-right:16px;border-radius:14px;background-color:#efedfb;text-align:center;line-height:56px;"><img src="./images/repeat.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
             <div style="min-width:0;">
                <h3 style="font-family:inherit;font-size:17px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 4px;padding:0;border:0;">Order history &amp; e-mails</h3>
                <p style="font-size:14px;line-height:1.6;color:#6b6889;margin:0;padding:0;">Order status (Processing / Shipped / Cancelled) in the app, plus a confirmation e-mail.</p>
             </div>
-         </div>
-         <div style="flex:1 1 300px;min-width:0;display:flex;gap:16px;align-items:flex-start;background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
-            <div style="flex:0 0 56px;width:56px;height:56px;border-radius:14px;background-color:#fdecef;text-align:center;line-height:56px;"><img src="./images/batch-picking.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
+         </div></div>
+         <div class="col-12 col-md-6 col-lg-4"><div class="d-flex align-items-start h-100" style="background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);">
+            <div class="flex-shrink-0" style="width:56px;height:56px;margin-right:16px;border-radius:14px;background-color:#fdecef;text-align:center;line-height:56px;"><img src="./images/batch-picking.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
             <div style="min-width:0;">
                <h3 style="font-family:inherit;font-size:17px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 4px;padding:0;border:0;">Real-time stock</h3>
                <p style="font-size:14px;line-height:1.6;color:#6b6889;margin:0;padding:0;">Paid orders create and validate the stock picking, so inventory stays accurate.</p>
             </div>
-         </div>
-         <div style="flex:1 1 300px;min-width:0;display:flex;gap:16px;align-items:flex-start;background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
-            <div style="flex:0 0 56px;width:56px;height:56px;border-radius:14px;background-color:#fff4e2;text-align:center;line-height:56px;"><img src="./images/schedule.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
+         </div></div>
+         <div class="col-12 col-md-6 col-lg-4"><div class="d-flex align-items-start h-100" style="background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);">
+            <div class="flex-shrink-0" style="width:56px;height:56px;margin-right:16px;border-radius:14px;background-color:#fff4e2;text-align:center;line-height:56px;"><img src="./images/stop-watch.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
             <div style="min-width:0;">
                <h3 style="font-family:inherit;font-size:17px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 4px;padding:0;border:0;">Abandoned cart handling</h3>
                <p style="font-size:14px;line-height:1.6;color:#6b6889;margin:0;padding:0;">Abandoned carts never block session closing. They roll over or are cancelled after N days.</p>
             </div>
-         </div>
-         <div style="flex:1 1 300px;min-width:0;display:flex;gap:16px;align-items:flex-start;background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
-            <div style="flex:0 0 56px;width:56px;height:56px;border-radius:14px;background-color:#e7f6f1;text-align:center;line-height:56px;"><img src="./images/ui-ux.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
+         </div></div>
+         <div class="col-12 col-md-6 col-lg-4"><div class="d-flex align-items-start h-100" style="background-color:#ffffff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(47,38,108,.06);">
+            <div class="flex-shrink-0" style="width:56px;height:56px;margin-right:16px;border-radius:14px;background-color:#e7f6f1;text-align:center;line-height:56px;"><img src="./images/ui-ux.png" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:middle;border:0;"></div>
             <div style="min-width:0;">
                <h3 style="font-family:inherit;font-size:17px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 4px;padding:0;border:0;">Your brand</h3>
                <p style="font-size:14px;line-height:1.6;color:#6b6889;margin:0;padding:0;">The app is delivered with your restaurant's name, logo and colours.</p>
             </div>
-         </div>
+         </div></div>
       </div>
    </div>
 
@@ -203,67 +205,67 @@
       </div>
 
       <!-- Screenshot 1 -->
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;background-color:#ffffff;border-radius:22px;padding:24px;margin:0 0 20px;box-shadow:0 6px 24px rgba(47,38,108,.07);box-sizing:border-box;">
-         <div style="flex:1 1 240px;min-width:0;">
+      <div class="row g-4 align-items-center mx-0" style="background-color:#ffffff;border-radius:22px;padding:0 24px 24px 0;margin:0 0 20px;box-shadow:0 6px 24px rgba(47,38,108,.07);">
+         <div class="col-12 col-lg-4">
             <span style="display:inline-block;background-color:#efedfb;color:#2f266c;font-weight:700;font-size:12px;line-height:1.5;border-radius:999px;padding:4px 12px;margin:0 0 10px;">01 &middot; Account</span>
             <h3 style="font-family:inherit;font-size:22px;font-weight:800;line-height:1.3;color:#2f266c;margin:0 0 10px;padding:0;border:0;">Login &amp; sign-up</h3>
-            <ul style="font-size:15px;line-height:1.7;color:#6b6889;padding:0 0 0 18px;margin:0;list-style:disc;">
+            <ul style="font-size:15px;line-height:1.7;color:#6b6889;padding:0 0 0 18px;margin:0;">
                <li>E-mail and password login</li>
                <li>Registration with OTP e-mail verification</li>
                <li>Forgot password flow</li>
             </ul>
          </div>
-         <div style="flex:2 1 460px;min-width:0;">
+         <div class="col-12 col-lg-8">
             <img src="1.jpg" alt="Login and sign-up screens" style="display:block;width:100%;max-width:100%;height:auto;border-radius:16px;border:1px solid #ebe9f5;">
          </div>
       </div>
 
       <!-- Screenshot 2 -->
-      <div style="display:flex;flex-wrap:wrap;flex-direction:row-reverse;align-items:center;gap:24px;background-color:#ffffff;border-radius:22px;padding:24px;margin:0 0 20px;box-shadow:0 6px 24px rgba(47,38,108,.07);box-sizing:border-box;">
-         <div style="flex:1 1 240px;min-width:0;">
+      <div class="row g-4 align-items-center flex-lg-row-reverse mx-0" style="background-color:#ffffff;border-radius:22px;padding:0 24px 24px 0;margin:0 0 20px;box-shadow:0 6px 24px rgba(47,38,108,.07);">
+         <div class="col-12 col-lg-4">
             <span style="display:inline-block;background-color:#fdecef;color:#e8304f;font-weight:700;font-size:12px;line-height:1.5;border-radius:999px;padding:4px 12px;margin:0 0 10px;">02 &middot; Home</span>
             <h3 style="font-family:inherit;font-size:22px;font-weight:800;line-height:1.3;color:#2f266c;margin:0 0 10px;padding:0;border:0;">Home screen &amp; favourites</h3>
-            <ul style="font-size:15px;line-height:1.7;color:#6b6889;padding:0 0 0 18px;margin:0;list-style:disc;">
+            <ul style="font-size:15px;line-height:1.7;color:#6b6889;padding:0 0 0 18px;margin:0;">
                <li>Promotional banners and offers</li>
                <li>New, popular and special categories</li>
                <li>Favourite and most-sold items</li>
                <li>Product search</li>
             </ul>
          </div>
-         <div style="flex:2 1 460px;min-width:0;">
+         <div class="col-12 col-lg-8">
             <img src="2.jpg" alt="Home and favourites screens" style="display:block;width:100%;max-width:100%;height:auto;border-radius:16px;border:1px solid #ebe9f5;">
          </div>
       </div>
 
       <!-- Screenshot 3 -->
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;background-color:#ffffff;border-radius:22px;padding:24px;margin:0 0 20px;box-shadow:0 6px 24px rgba(47,38,108,.07);box-sizing:border-box;">
-         <div style="flex:1 1 240px;min-width:0;">
+      <div class="row g-4 align-items-center mx-0" style="background-color:#ffffff;border-radius:22px;padding:0 24px 24px 0;margin:0 0 20px;box-shadow:0 6px 24px rgba(47,38,108,.07);">
+         <div class="col-12 col-lg-4">
             <span style="display:inline-block;background-color:#fff4e2;color:#b06d00;font-weight:700;font-size:12px;line-height:1.5;border-radius:999px;padding:4px 12px;margin:0 0 10px;">03 &middot; Menu</span>
             <h3 style="font-family:inherit;font-size:22px;font-weight:800;line-height:1.3;color:#2f266c;margin:0 0 10px;padding:0;border:0;">Categories &amp; dishes</h3>
-            <ul style="font-size:15px;line-height:1.7;color:#6b6889;padding:0 0 0 18px;margin:0;list-style:disc;">
+            <ul style="font-size:15px;line-height:1.7;color:#6b6889;padding:0 0 0 18px;margin:0;">
                <li>Menu categories from Odoo</li>
                <li>Dish cards with image and price</li>
                <li>Add to wishlist with one tap</li>
             </ul>
          </div>
-         <div style="flex:2 1 460px;min-width:0;">
+         <div class="col-12 col-lg-8">
             <img src="3.jpg" alt="Category and product listing screens" style="display:block;width:100%;max-width:100%;height:auto;border-radius:16px;border:1px solid #ebe9f5;">
          </div>
       </div>
 
       <!-- Screenshot 4 -->
-      <div style="display:flex;flex-wrap:wrap;flex-direction:row-reverse;align-items:center;gap:24px;background-color:#ffffff;border-radius:22px;padding:24px;margin:0 0 20px;box-shadow:0 6px 24px rgba(47,38,108,.07);box-sizing:border-box;">
-         <div style="flex:1 1 240px;min-width:0;">
+      <div class="row g-4 align-items-center flex-lg-row-reverse mx-0" style="background-color:#ffffff;border-radius:22px;padding:0 24px 24px 0;margin:0 0 20px;box-shadow:0 6px 24px rgba(47,38,108,.07);">
+         <div class="col-12 col-lg-4">
             <span style="display:inline-block;background-color:#e7f6f1;color:#18805b;font-weight:700;font-size:12px;line-height:1.5;border-radius:999px;padding:4px 12px;margin:0 0 10px;">04 &middot; Checkout</span>
             <h3 style="font-family:inherit;font-size:22px;font-weight:800;line-height:1.3;color:#2f266c;margin:0 0 10px;padding:0;border:0;">Cart &amp; delivery address</h3>
-            <ul style="font-size:15px;line-height:1.7;color:#6b6889;padding:0 0 0 18px;margin:0;list-style:disc;">
+            <ul style="font-size:15px;line-height:1.7;color:#6b6889;padding:0 0 0 18px;margin:0;">
                <li>Change quantities or remove items</li>
                <li>Totals with Odoo pricelists and taxes</li>
                <li>Add and save delivery addresses</li>
                <li>Proceed to card, online or COD payment</li>
             </ul>
          </div>
-         <div style="flex:2 1 460px;min-width:0;">
+         <div class="col-12 col-lg-8">
             <img src="4.jpg" alt="Cart and add address screens" style="display:block;width:100%;max-width:100%;height:auto;border-radius:16px;border:1px solid #ebe9f5;">
          </div>
       </div>
@@ -271,29 +273,29 @@
 
    <!-- ============================== CONFIGURATION ============================== -->
    <div style="padding:28px 0 0;">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;background-color:#2f266c;border-radius:22px;padding:32px 28px;color:#ffffff;box-sizing:border-box;">
-         <div style="flex:1 1 280px;min-width:0;">
+      <div class="row g-4 align-items-center mx-0" style="background-color:#2f266c;border-radius:22px;padding:0 28px 32px 4px;color:#ffffff;">
+         <div class="col-12 col-lg-5">
             <div style="color:#ffc56e;font-weight:700;font-size:13px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;">Setup</div>
             <h2 style="font-family:inherit;font-size:26px;font-weight:800;line-height:1.25;letter-spacing:0;text-transform:none;margin:8px 0 10px;padding:0;border:0;color:#ffffff;">Configure in Settings &rsaquo; Point of Sale</h2>
             <p style="font-size:16px;line-height:1.6;margin:0;padding:0;color:#d9d5f5;">A <b style="color:#ffffff;">Mobile App</b> point of sale is created at install. Its session opens automatically.</p>
          </div>
-         <div style="flex:1.4 1 420px;min-width:0;display:flex;flex-wrap:wrap;gap:14px;">
-            <div style="flex:1 1 150px;min-width:0;background-color:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px;box-sizing:border-box;">
+         <div class="col-12 col-lg-7"><div class="row g-3">
+            <div class="col-12 col-sm-4"><div class="h-100" style="background-color:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px;">
                <i class="fa fa-mobile" style="font-size:22px;color:#ffc56e;"></i>
                <div style="font-size:15px;font-weight:700;line-height:1.4;margin-top:6px;color:#ffffff;">Mobile App POS</div>
                <div style="font-size:13px;line-height:1.4;color:#cfcaf0;">Where app carts live</div>
-            </div>
-            <div style="flex:1 1 150px;min-width:0;background-color:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px;box-sizing:border-box;">
+            </div></div>
+            <div class="col-12 col-sm-4"><div class="h-100" style="background-color:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px;">
                <i class="fa fa-cutlery" style="font-size:22px;color:#ffc56e;"></i>
                <div style="font-size:15px;font-weight:700;line-height:1.4;margin-top:6px;color:#ffffff;">Send App Orders To</div>
                <div style="font-size:13px;line-height:1.4;color:#cfcaf0;">Your restaurant POS</div>
-            </div>
-            <div style="flex:1 1 150px;min-width:0;background-color:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px;box-sizing:border-box;">
+            </div></div>
+            <div class="col-12 col-sm-4"><div class="h-100" style="background-color:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px;">
                <i class="fa fa-clock-o" style="font-size:22px;color:#ffc56e;"></i>
                <div style="font-size:15px;font-weight:700;line-height:1.4;margin-top:6px;color:#ffffff;">Abandoned Carts</div>
                <div style="font-size:13px;line-height:1.4;color:#cfcaf0;">Auto-cancel after N days</div>
-            </div>
-         </div>
+            </div></div>
+         </div></div>
       </div>
    </div>
 
@@ -303,74 +305,74 @@
          <div style="color:#e8304f;font-weight:700;font-size:13px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;">Infintor Solutions</div>
          <h2 style="font-family:inherit;font-size:28px;font-weight:800;line-height:1.25;letter-spacing:0;text-transform:none;color:#2f266c;margin:8px 0 0;padding:0;border:0;text-align:center;">Our Odoo services</h2>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:14px;text-align:center;">
-         <div style="flex:1 1 230px;min-width:0;background-color:#ffffff;border-radius:16px;padding:22px 14px;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
+      <div class="row g-3" style="text-align:center;">
+         <div class="col-6 col-md-4 col-lg-3"><div class="h-100" style="background-color:#ffffff;border-radius:16px;padding:22px 14px;box-shadow:0 4px 18px rgba(47,38,108,.06);">
             <img src="./images/custom.png" alt="" width="42" height="42" style="width:42px;height:42px;margin:0 auto 10px;display:block;border:0;">
             <h4 style="font-family:inherit;font-size:16px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 4px;padding:0;border:0;text-align:center;">Implementation</h4>
             <p style="font-size:13px;line-height:1.5;color:#6b6889;margin:0;padding:0;text-align:center;">End-to-end Odoo rollout</p>
-         </div>
-         <div style="flex:1 1 230px;min-width:0;background-color:#ffffff;border-radius:16px;padding:22px 14px;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
+         </div></div>
+         <div class="col-6 col-md-4 col-lg-3"><div class="h-100" style="background-color:#ffffff;border-radius:16px;padding:22px 14px;box-shadow:0 4px 18px rgba(47,38,108,.06);">
             <img src="./images/implementation.png" alt="" width="42" height="42" style="width:42px;height:42px;margin:0 auto 10px;display:block;border:0;">
             <h4 style="font-family:inherit;font-size:16px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 4px;padding:0;border:0;text-align:center;">Customization</h4>
             <p style="font-size:13px;line-height:1.5;color:#6b6889;margin:0;padding:0;text-align:center;">Built for your workflow</p>
-         </div>
-         <div style="flex:1 1 230px;min-width:0;background-color:#ffffff;border-radius:16px;padding:22px 14px;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
+         </div></div>
+         <div class="col-6 col-md-4 col-lg-3"><div class="h-100" style="background-color:#ffffff;border-radius:16px;padding:22px 14px;box-shadow:0 4px 18px rgba(47,38,108,.06);">
             <img src="./images/customer-service.png" alt="" width="42" height="42" style="width:42px;height:42px;margin:0 auto 10px;display:block;border:0;">
             <h4 style="font-family:inherit;font-size:16px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 4px;padding:0;border:0;text-align:center;">Support &amp; Training</h4>
             <p style="font-size:13px;line-height:1.5;color:#6b6889;margin:0;padding:0;text-align:center;">Get the most from Odoo</p>
-         </div>
-         <div style="flex:1 1 230px;min-width:0;background-color:#ffffff;border-radius:16px;padding:22px 14px;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
+         </div></div>
+         <div class="col-6 col-md-4 col-lg-3"><div class="h-100" style="background-color:#ffffff;border-radius:16px;padding:22px 14px;box-shadow:0 4px 18px rgba(47,38,108,.06);">
             <img src="./images/hired.png" alt="" width="42" height="42" style="width:42px;height:42px;margin:0 auto 10px;display:block;border:0;">
             <h4 style="font-family:inherit;font-size:16px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 4px;padding:0;border:0;text-align:center;">Hire a Developer</h4>
             <p style="font-size:13px;line-height:1.5;color:#6b6889;margin:0;padding:0;text-align:center;">Skilled Odoo engineers</p>
-         </div>
-         <div style="flex:1 1 230px;min-width:0;background-color:#ffffff;border-radius:16px;padding:22px 14px;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
+         </div></div>
+         <div class="col-6 col-md-4 col-lg-3"><div class="h-100" style="background-color:#ffffff;border-radius:16px;padding:22px 14px;box-shadow:0 4px 18px rgba(47,38,108,.06);">
             <img src="./images/technology.png" alt="" width="42" height="42" style="width:42px;height:42px;margin:0 auto 10px;display:block;border:0;">
             <h4 style="font-family:inherit;font-size:16px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 4px;padding:0;border:0;text-align:center;">Integration</h4>
             <p style="font-size:13px;line-height:1.5;color:#6b6889;margin:0;padding:0;text-align:center;">Connect third-party apps</p>
-         </div>
-         <div style="flex:1 1 230px;min-width:0;background-color:#ffffff;border-radius:16px;padding:22px 14px;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
+         </div></div>
+         <div class="col-6 col-md-4 col-lg-3"><div class="h-100" style="background-color:#ffffff;border-radius:16px;padding:22px 14px;box-shadow:0 4px 18px rgba(47,38,108,.06);">
             <img src="./images/cloud-server.png" alt="" width="42" height="42" style="width:42px;height:42px;margin:0 auto 10px;display:block;border:0;">
             <h4 style="font-family:inherit;font-size:16px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 4px;padding:0;border:0;text-align:center;">Hosting &amp; Cloud</h4>
             <p style="font-size:13px;line-height:1.5;color:#6b6889;margin:0;padding:0;text-align:center;">Secure, scalable hosting</p>
-         </div>
-         <div style="flex:1 1 230px;min-width:0;background-color:#ffffff;border-radius:16px;padding:22px 14px;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
+         </div></div>
+         <div class="col-6 col-md-4 col-lg-3"><div class="h-100" style="background-color:#ffffff;border-radius:16px;padding:22px 14px;box-shadow:0 4px 18px rgba(47,38,108,.06);">
             <img src="./images/schedule.png" alt="" width="42" height="42" style="width:42px;height:42px;margin:0 auto 10px;display:block;border:0;">
             <h4 style="font-family:inherit;font-size:16px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 4px;padding:0;border:0;text-align:center;">Maintenance</h4>
             <p style="font-size:13px;line-height:1.5;color:#6b6889;margin:0;padding:0;text-align:center;">Smooth daily operations</p>
-         </div>
-         <div style="flex:1 1 230px;min-width:0;background-color:#ffffff;border-radius:16px;padding:22px 14px;box-shadow:0 4px 18px rgba(47,38,108,.06);box-sizing:border-box;">
+         </div></div>
+         <div class="col-6 col-md-4 col-lg-3"><div class="h-100" style="background-color:#ffffff;border-radius:16px;padding:22px 14px;box-shadow:0 4px 18px rgba(47,38,108,.06);">
             <img src="./images/consultant.png" alt="" width="42" height="42" style="width:42px;height:42px;margin:0 auto 10px;display:block;border:0;">
             <h4 style="font-family:inherit;font-size:16px;font-weight:700;line-height:1.3;color:#2f266c;margin:0 0 4px;padding:0;border:0;text-align:center;">Consulting</h4>
             <p style="font-size:13px;line-height:1.5;color:#6b6889;margin:0;padding:0;text-align:center;">Expert Odoo advice</p>
-         </div>
+         </div></div>
       </div>
    </div>
 
    <!-- ============================== SUPPORT ============================== -->
    <div style="padding:48px 0 16px;">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;background-color:#ffb36e;background-image:linear-gradient(135deg,#ffc56e 0%,#ff9f6e 100%);border-radius:22px;padding:32px 28px;box-sizing:border-box;">
-         <div style="flex:1 1 280px;min-width:0;">
+      <div class="row g-4 align-items-center mx-0" style="background-color:#ffb36e;background-image:linear-gradient(135deg,#ffc56e 0%,#ff9f6e 100%);border-radius:22px;padding:0 28px 32px 4px;">
+         <div class="col-12 col-lg-5">
             <h2 style="font-family:inherit;font-size:26px;font-weight:800;line-height:1.25;letter-spacing:0;text-transform:none;color:#2f266c;margin:0 0 8px;padding:0;border:0;">Support &amp; demo</h2>
             <p style="font-size:16px;line-height:1.6;color:#3d335f;margin:0;padding:0;"><b>90 days of free support</b> is included. Contact us for a live demo or help getting your app live.</p>
          </div>
-         <div style="flex:1.4 1 420px;min-width:0;display:flex;flex-wrap:wrap;gap:14px;">
-            <a href="https://people.infintor.com/contactus" target="_blank" style="flex:1 1 150px;min-width:0;display:block;background-color:#ffffff;border-radius:14px;padding:16px;text-decoration:none;box-sizing:border-box;">
+         <div class="col-12 col-lg-7"><div class="row g-3">
+            <div class="col-12 col-sm-4"><a href="https://people.infintor.com/contactus" target="_blank" class="d-block h-100" style="background-color:#ffffff;border-radius:14px;padding:16px;text-decoration:none;">
                <i class="fa fa-ticket" style="font-size:22px;color:#e8304f;"></i>
                <div style="font-size:15px;font-weight:700;line-height:1.4;color:#2f266c;margin-top:6px;">Support ticket</div>
-               <div style="font-size:13px;line-height:1.4;color:#6b6889;word-break:break-word;">people.infintor.com</div>
-            </a>
-            <a href="mailto:odoo@infintor.com" style="flex:1 1 150px;min-width:0;display:block;background-color:#ffffff;border-radius:14px;padding:16px;text-decoration:none;box-sizing:border-box;">
+               <div style="font-size:13px;line-height:1.4;color:#6b6889;overflow-wrap:anywhere;">people.infintor.com</div>
+            </a></div>
+            <div class="col-12 col-sm-4"><a href="mailto:odoo@infintor.com" class="d-block h-100" style="background-color:#ffffff;border-radius:14px;padding:16px;text-decoration:none;">
                <i class="fa fa-envelope" style="font-size:22px;color:#e8304f;"></i>
                <div style="font-size:15px;font-weight:700;line-height:1.4;color:#2f266c;margin-top:6px;">E-mail us</div>
-               <div style="font-size:13px;line-height:1.4;color:#6b6889;word-break:break-word;">odoo@infintor.com</div>
-            </a>
-            <a href="https://www.infintor.com" target="_blank" style="flex:1 1 150px;min-width:0;display:block;background-color:#ffffff;border-radius:14px;padding:16px;text-decoration:none;box-sizing:border-box;">
+               <div style="font-size:13px;line-height:1.4;color:#6b6889;overflow-wrap:anywhere;">odoo@infintor.com</div>
+            </a></div>
+            <div class="col-12 col-sm-4"><a href="https://www.infintor.com" target="_blank" class="d-block h-100" style="background-color:#ffffff;border-radius:14px;padding:16px;text-decoration:none;">
                <i class="fa fa-globe" style="font-size:22px;color:#e8304f;"></i>
                <div style="font-size:15px;font-weight:700;line-height:1.4;color:#2f266c;margin-top:6px;">Website</div>
-               <div style="font-size:13px;line-height:1.4;color:#6b6889;word-break:break-word;">www.infintor.com</div>
-            </a>
-         </div>
+               <div style="font-size:13px;line-height:1.4;color:#6b6889;overflow-wrap:anywhere;">www.infintor.com</div>
+            </a></div>
+         </div></div>
       </div>
    </div>
 
