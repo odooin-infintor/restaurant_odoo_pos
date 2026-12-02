@@ -1,0 +1,1 @@
+# restaurant_odoo_pos
