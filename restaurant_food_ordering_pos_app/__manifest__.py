@@ -1,5 +1,14 @@
 {
-    'name': "Android Mobile App for Restaurant Food Ordering POS Application",
+    'name': "Restaurant Food Ordering Mobile App for Odoo POS",
+    'summary': "Restaurant food ordering mobile app for Odoo POS. App orders sync instantly with POS, kitchen screen and reports.",
+    'description': """
+        Restaurant Food Ordering Mobile App for Odoo POS
+        ================================================
+        Give your customers a branded mobile app to browse the menu, add items to
+        the cart, apply deals and place orders. Every order is stored as a Point of
+        Sale order, so it shows up in your restaurant POS, kitchen flow and standard
+        Point of Sale reports.
+    """,
     'category': 'Point of Sale',
     'sequence': 10,
     'version': '19.0.1.0.1',
@@ -8,19 +17,6 @@
     "price": 150,
     "currency": 'USD',
     'website': "https://www.infintor.com",
-    'summary': """
-        Mobile (Android / iOS) food ordering app backend for restaurants: app carts, checkout and
-        order history are stored as Point of Sale orders so they appear in the restaurant POS,
-        kitchen flow and POS reports.
-    """,
-    'description': """
-        Android Mobile App for Restaurant Food Ordering POS Application
-        ===============================================================
-        Restaurant food ordering app builder that lets businesses create and customise mobile
-        storefronts. Orders placed from the app are stored as Point of Sale orders (pos.order) in a
-        dedicated "Mobile App" point of sale, optionally moved to the restaurant POS session at
-        checkout, notified to open POS / kitchen screens, and reported in the standard POS reports.
-    """,
     'demo': [],
     'images': ['static/description/banner.png'],
     'depends': [
